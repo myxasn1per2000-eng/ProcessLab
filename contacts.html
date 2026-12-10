@@ -44,15 +44,19 @@
       <p><b>Режим работы:</b> пн–пт, 9:00–18:00</p>
       <a class="big" href="tel:+79914181719">+7 (991) 418-17-19</a>
       <p><a href="mailto:myxa.sn1per2000@gmail.com">myxa.sn1per2000@gmail.com</a></p>
-      <p><a href="#">Сообщество ВКонтакте</a></p>
+      <p><a href="https://vk.ru/club244140742" target="_blank" rel="noopener">Сообщество ВКонтакте</a></p>
     </div>
-    <form id="form" class="form" action="mailto:myxa.sn1per2000@gmail.com" method="post" enctype="text/plain">
+    <form id="form" class="form" action="https://formsubmit.co/myxa.sn1per2000@gmail.com" method="post">
       <h2>Заявка на бесплатный аудит</h2>
+      <input type="hidden" name="_subject" value="Новая заявка с сайта ПроцессЛаб">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <label>Имя<input type="text" name="Имя" placeholder="Как к вам обращаться" required></label>
       <label>Телефон<input type="tel" name="Телефон" placeholder="+7" required></label>
       <label>Что хотите автоматизировать<textarea name="Задача" rows="4" placeholder="Например: заявки из WhatsApp теряются"></textarea></label>
       <button class="btn btn-primary" type="submit">Отправить заявку</button>
-      <p class="small">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Заявка откроется в вашей почтовой программе.</p>
+      <p class="note" id="form-status" role="status" hidden></p>
+      <p class="small">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
     </form>
   </div>
 </section>
@@ -73,10 +77,41 @@
       <p>г. Краснодар, ул. Советская, 30, ЦМТ-Краснодар</p>
       <a href="tel:+79914181719">+7 (991) 418-17-19</a>
       <a href="mailto:myxa.sn1per2000@gmail.com">myxa.sn1per2000@gmail.com</a>
-      <a href="#">ВКонтакте</a>
+      <a href="https://vk.ru/club244140742" target="_blank" rel="noopener">ВКонтакте</a>
     </div>
     <p class="footer-copy">© 2027 ООО «ПроцессЛаб». Цены указаны в рублях.</p>
   </div>
 </footer>
+<script>
+  (function () {
+    var form = document.getElementById('form');
+    var status = document.getElementById('form-status');
+    var button = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      button.disabled = true;
+      button.textContent = 'Отправляем…';
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (String(data.success) !== 'true') throw new Error(data.message || 'error');
+          form.reset();
+          status.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами в течение рабочего дня.';
+        })
+        .catch(function () {
+          status.textContent = 'Не получилось отправить заявку. Позвоните нам: +7 (991) 418-17-19.';
+        })
+        .finally(function () {
+          status.hidden = false;
+          button.disabled = false;
+          button.textContent = 'Отправить заявку';
+        });
+    });
+  })();
+</script>
 </body>
 </html>
