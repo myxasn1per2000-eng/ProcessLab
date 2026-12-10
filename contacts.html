@@ -46,18 +46,11 @@
       <p><a href="mailto:myxa.sn1per2000@gmail.com">myxa.sn1per2000@gmail.com</a></p>
       <p><a href="https://vk.ru/club244140742" target="_blank" rel="noopener">Сообщество ВКонтакте</a></p>
     </div>
-    <form id="form" class="form" action="https://formsubmit.co/myxa.sn1per2000@gmail.com" method="post">
+    <div id="form" class="form">
       <h2>Заявка на бесплатный аудит</h2>
-      <input type="hidden" name="_subject" value="Новая заявка с сайта ПроцессЛаб">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <label>Имя<input type="text" name="Имя" placeholder="Как к вам обращаться" required></label>
-      <label>Телефон<input type="tel" name="Телефон" placeholder="+7" required></label>
-      <label>Что хотите автоматизировать<textarea name="Задача" rows="4" placeholder="Например: заявки из WhatsApp теряются"></textarea></label>
-      <button class="btn btn-primary" type="submit">Отправить заявку</button>
-      <p class="note" id="form-status" role="status" hidden></p>
-      <p class="small">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
-    </form>
+      <iframe src="https://forms.yandex.ru/u/6b1b163c97a377d8c005f68a?iframe=1" frameborder="0" name="ya-form-6b1b163c97a377d8c005f68a" width="100%" style="border:0; min-height:520px;" title="Заявка на бесплатный аудит"></iframe>
+      <p class="small">Если форма не загрузилась, <a href="https://forms.yandex.ru/u/6b1b163c97a377d8c005f68a/" target="_blank" rel="noopener">откройте её по ссылке</a> или позвоните: <a href="tel:+79914181719">+7 (991) 418-17-19</a>.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -82,36 +75,6 @@
     <p class="footer-copy">© 2027 ООО «ПроцессЛаб». Цены указаны в рублях.</p>
   </div>
 </footer>
-<script>
-  (function () {
-    var form = document.getElementById('form');
-    var status = document.getElementById('form-status');
-    var button = form.querySelector('button[type="submit"]');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      button.disabled = true;
-      button.textContent = 'Отправляем…';
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          if (String(data.success) !== 'true') throw new Error(data.message || 'error');
-          form.reset();
-          status.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами в течение рабочего дня.';
-        })
-        .catch(function () {
-          status.textContent = 'Не получилось отправить заявку. Позвоните нам: +7 (991) 418-17-19.';
-        })
-        .finally(function () {
-          status.hidden = false;
-          button.disabled = false;
-          button.textContent = 'Отправить заявку';
-        });
-    });
-  })();
-</script>
+<script src="https://forms.yandex.ru/_static/embed.js"></script>
 </body>
 </html>
